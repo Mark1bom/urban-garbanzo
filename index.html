@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FireMarket — Сосиски и колбасные изделия</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ====================== НАВИГАЦИЯ ====================== -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-brand">🔥 FireMarket</a>
+
+      <nav class="nav-links">
+        <a href="#" class="nav-link active" data-route="catalog">Каталог</a>
+        <a href="#" class="nav-link" data-route="cart">Корзина <span id="cart-count" class="cart-badge">0</span></a>
+        <a href="#" class="nav-link" data-route="shop">Мой магазин</a>
+      </nav>
+
+      <div class="nav-auth">
+        <a href="#" class="nav-link btn-auth" data-route="auth">Войти</a>
+        <button class="btn-logout" id="btn-logout" style="display:none">Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====================== ОСНОВНОЕ СОДЕРЖИМОЕ ====================== -->
+  <main class="main-content">
+
+    <!-- ---------- КАТАЛОГ ---------- -->
+    <section id="view-catalog" class="view">
+      <div class="section-header">
+        <h1>Каталог товаров</h1>
+        <p>Выбирайте сосиски и колбасные изделия — добавим в корзину всё быстрее, чем вкусит!</p>
+      </div>
+      <div class="catalog-filters">
+        <input type="text" id="search-input" class="search-input" placeholder="Поиск товара..." autocomplete="off" />
+        <select id="category-filter" class="filter-select">
+          <option value="">Все категории</option>
+          <option value="Сосиски">Сосиски</option>
+          <option value="Колбаса">Колбаса</option>
+          <option value="Сардельки">Сардельки</option>
+          <option value="Другое">Другое</option>
+        </select>
+      </div>
+      <div id="catalog-grid" class="product-grid"></div>
+    </section>
+
+    <!-- ---------- КОРЗИНА ---------- -->
+    <section id="view-cart" class="view" hidden>
+      <div class="section-header">
+        <h1>Корзина</h1>
+        <a href="#" class="nav-link" data-route="catalog">← Назад в каталог</a>
+      </div>
+
+      <div id="cart-list" class="cart-list">
+        <p class="empty-cart">В корзине пока нет товаров.</p>
+      </div>
+
+      <div class="cart-footer">
+        <div class="cart-total-row">
+          <span>Итого:</span>
+          <span id="cart-total">0.00 ₽</span>
+        </div>
+        <button id="checkout-btn" class="btn-primary">Оформить заказ</button>
+      </div>
+    </section>
+
+    <!-- ---------- МОЙ МАГАЗИН ---------- -->
+    <section id="view-shop" class="view" hidden>
+      <div class="section-header">
+        <h1>Мой магазин</h1>
+        <a href="#" class="nav-link" data-route="catalog">← Назад в каталог</a>
+      </div>
+
+      <!-- Форма добавления товара -->
+      <form id="product-form" class="card form-card">
+        <h2>Добавить товар</h2>
+        <div class="form-group">
+          <label for="p-name">Название товара</label>
+          <input type="text" id="p-name" placeholder="Например: Креветочная колбаса" required />
+        </div>
+        <div class="form-group">
+          <label for="p-price">Цена (₽)</label>
+          <input type="number" id="p-price" placeholder="0" min="0" step="0.01" required />
+        </div>
+        <div class="form-group">
+          <label for="p-image">Ссылка на изображение</label>
+          <input type="url" id="p-image" placeholder="https://example.com/img.jpg" />
+        </div>
+        <div class="form-group">
+          <label for="p-category">Категория</label>
+          <select id="p-category">
+            <option value="Сосиски">Сосиски</option>
+            <option value="Колбаса">Колбаса</option>
+            <option value="Сардельки">Сардельки</option>
+            <option value="Другое">Другое</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-primary">Добавить товар</button>
+      </form>
+
+      <!-- Список товаров владельца -->
+      <div class="products-list">
+        <h2>Мои товары</h2>
+        <div id="my-products" class="product-grid">
+          <p class="empty-cart">Товаров пока нет.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- АВТОРИЗАЦИЯ ---------- -->
+    <section id="view-auth" class="view" hidden>
+      <div class="auth-container">
+        <div class="card">
+
+          <!-- ВХОД -->
+          <div class="auth-tabs">
+            <button class="auth-tab active" id="tab-login">Войти</button>
+            <button class="auth-tab" id="tab-register">Регистрация</button>
+          </div>
+
+          <form id="login-form" class="auth-form">
+            <h2>Вход</h2>
+            <div class="form-group">
+              <label for="login-email">Email</label>
+              <input type="email" id="login-email" placeholder="user@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="login-password">Пароль</label>
+              <input type="password" id="login-password" placeholder="Введите пароль" required />
+            </div>
+            <button type="submit" class="btn-primary">Войти</button>
+            <button type="button" id="btn-anonymous" class="btn-secondary">Продолжить как гость</button>
+            <p class="form-hint">Или используйте гостевой режим без регистрации.</p>
+          </form>
+
+          <form id="register-form" class="auth-form hidden">
+            <h2>Регистрация</h2>
+            <div class="form-group">
+              <label for="reg-email">Email</label>
+              <input type="email" id="reg-email" placeholder="user@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Пароль</label>
+              <input type="password" id="reg-password" placeholder="Минимум 6 символов" minlength="6" required />
+            </div>
+            <button type="submit" class="btn-primary">Зарегистрироваться</button>
+          </form>
+
+          <p class="form-hint">
+            <a href="#" id="switch-auth">Ещё не зарегистрированы?</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ====================== МОДАЛЬНОЕ ОКНО: ПРОСМОТР ТОВАРА ====================== -->
+  <div class="modal-overlay" id="product-modal" hidden>
+    <div class="modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <img id="modal-image" class="modal-image" alt="Фото товара" />
+      <div class="modal-body">
+        <h2 id="modal-name"></h2>
+        <p id="modal-seller" class="modal-seller"></p>
+        <p id="modal-price" class="modal-price"></p>
+        <p id="modal-category" class="modal-category"></p>
+        <div class="modal-actions">
+          <button id="modal-add-cart" class="btn-primary">В корзину</button>
+          <button id="modal-cancel" class="btn-secondary">Закрыть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== МОДАЛЬНОЕ ОКНО: ОФОРМЛЕНИЕ ЗАКАЗА ====================== -->
+  <div class="modal-overlay" id="checkout-modal" hidden>
+    <div class="modal">
+      <button class="modal-close" id="checkout-close">✕</button>
+      <h2 class="modal-title">Оформление заказа</h2>
+      <form id="checkout-form">
+        <div class="form-group">
+          <label for="co-recipient">Получатель</label>
+          <input type="text" id="co-recipient" placeholder="ФИО получателя" required />
+        </div>
+        <div class="form-group">
+          <label for="co-city">Город</label>
+          <input type="text" id="co-city" placeholder="Город доставки" required />
+        </div>
+        <div class="form-group">
+          <label for="co-address">Адрес доставки</label>
+          <input type="text" id="co-address" placeholder="Улица, дом, квартира" required />
+        </div>
+        <div class="form-group">
+          <label for="co-phone">Телефон</label>
+          <input type="tel" id="co-phone" placeholder="+7 900 000-00-00" required />
+        </div>
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">Подтвердить заказ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================== СКРИПТЫ ====================== -->
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
